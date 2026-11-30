@@ -2,6 +2,8 @@ name: CI
 # Temporary two-arm benchmark for an isolated fork branch.
 on:
   workflow_dispatch:
+  push:
+    branches: [codex/pdfcraft-windows-cache-pilot]
 
 permissions:
   contents: read
@@ -12,6 +14,7 @@ concurrency:
 
 jobs:
   dependency-only:
+    if: github.event_name == 'workflow_dispatch'
     name: dependency-only
     uses: storytold/craft-common-actions/.github/workflows/gate.yml@a767bf90659fff712ee5a4f3edfef707ff073e32
     with:
@@ -28,6 +31,7 @@ jobs:
         cargo test --workspace --locked
 
   rolling:
+    if: github.event_name == 'workflow_dispatch'
     name: rolling
     uses: storytold/craft-common-actions/.github/workflows/gate.yml@a767bf90659fff712ee5a4f3edfef707ff073e32
     with:
