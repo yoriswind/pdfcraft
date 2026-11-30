@@ -1276,7 +1276,7 @@ fn commands_keys_and_typing() {
 }
 
 #[test]
-fn ctrl_dragging_a_thumbnail_through_the_control_channel_copies_the_page() {
+fn ctrl_dragging_a_thumbnail_through_the_control_channel_copies_the_page_cache_pilot_target() {
     let (mut h, c) = harness_pages(3);
     // The control protocol normalizes modifier flags for the host OS. Exercise that same
     // OS in the shell rather than pairing macOS protocol input with the Linux test shell.
